@@ -1,5 +1,5 @@
 import React from 'react'
-import { Alert } from 'react-native'
+import { Alert, Animated } from 'react-native'
 import { renderTree, press, lastPressable } from '@/test-utils'
 import VoiceButton from '@/components/assistant/VoiceButton'
 import * as VoiceService from '@/services/offlineVoiceService'
@@ -32,6 +32,16 @@ describe('components/assistant/VoiceButton', () => {
     Object.keys(eventHandlers).forEach((k) => delete eventHandlers[k])
     ;(VoiceService.isNativeSpeechModuleAvailable as jest.Mock).mockReturnValue(true)
     ;(VoiceService.requestVoicePermissions as jest.Mock).mockResolvedValue(true)
+    // The listening pulse is an infinite Animated.loop. act() waits for it and the test times out.
+    jest.spyOn(Animated, 'loop').mockReturnValue({
+      start: jest.fn(),
+      stop: jest.fn(),
+      reset: jest.fn(),
+    } as unknown as Animated.CompositeAnimation)
+  })
+
+  afterEach(() => {
+    jest.restoreAllMocks()
   })
 
   it('renders, starts listening with onListeningStart, and stops listening on second press', async () => {

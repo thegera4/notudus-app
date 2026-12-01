@@ -20,7 +20,10 @@ overrides:
   brace-expansion@^5.0.0: ^5.0.12
   node-forge: ^1.4.1
   jsondiffpatch: ^0.7.6
-  'glob@>=9.0.0 <=14.0.1': ^14.0.2
+  # GHSA-qxr8-q827-836c: glob <=14.0.5. Stay on 14.x (15 is a new major).
+  'glob@>=9.0.0 <=14.0.5': ^14.0.7
+  # GHSA-ghv9-86vm-4v8m: cross-spawn >=7 <7.1.0. Stay on 7.x (8 is a new major).
+  'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
   'minimatch@>=7.0.0 <11.0.1': ^11.0.1
   # image-size: must remain on ^1.x because metro@0.83 passes file path strings to imageSize(), which v2+ dropped
   uuid: ^11.1.1

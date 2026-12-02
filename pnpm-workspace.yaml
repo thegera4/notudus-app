@@ -18,13 +18,20 @@ overrides:
   brace-expansion@^1.0.0: ^1.1.21
   brace-expansion@^2.0.0: ^2.1.7
   brace-expansion@^5.0.0: ^5.0.12
-  node-forge: ^1.4.1
+  # GHSA-w73w-hhm4-q25p: node-forge <=1.4.3. Stay on 1.4.x.
+  node-forge: ^1.4.4
   jsondiffpatch: ^0.7.6
   # GHSA-qxr8-q827-836c: glob <=14.0.5. Stay on 14.x (15 is a new major).
   'glob@>=9.0.0 <=14.0.5': ^14.0.7
   # GHSA-ghv9-86vm-4v8m: cross-spawn >=7 <7.1.0. Stay on 7.x (8 is a new major).
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
-  'minimatch@>=7.0.0 <11.0.1': ^11.0.1
+  # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75: minimatch 11.0.0-11.0.7 (patched in 11.0.8). Stay on 11.x (3.x is outside these ranges).
+  'minimatch@>=7.0.0 <11.0.10': ^11.0.10
+  # GHSA-37g9-w4hg-h9qr: ws 7 <7.5.14 and ws 8 <8.23.0. Do not cross majors.
+  'ws@>=7.0.0 <7.5.14': ^7.5.14
+  'ws@>=8.0.0 <8.23.1': ^8.23.1
+  # GHSA-6jpm-p5cq-9q44: terser 5 <5.51.3. Stay on 5.x.
+  'terser@>=5.0.0 <5.51.4': ^5.51.4
   # image-size: must remain on ^1.x because metro@0.83 passes file path strings to imageSize(), which v2+ dropped
   uuid: ^11.1.1
   zod: ^4.6.7

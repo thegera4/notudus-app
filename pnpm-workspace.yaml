@@ -25,7 +25,7 @@ overrides:
   'glob@>=9.0.0 <=14.0.5': ^14.0.7
   # GHSA-ghv9-86vm-4v8m: cross-spawn >=7 <7.1.0. Stay on 7.x (8 is a new major).
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
-  # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75: minimatch 11.0.0-11.0.7. Stay on 11.x (3.x is outside these ranges).
+  # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75: minimatch 11.0.0-11.0.7 (patched in 11.0.8). Stay on 11.x (3.x is outside these ranges).
   'minimatch@>=7.0.0 <11.0.10': ^11.0.10
   # GHSA-37g9-w4hg-h9qr: ws 7 <7.5.14 and ws 8 <8.23.0. Do not cross majors.
   'ws@>=7.0.0 <7.5.14': ^7.5.14

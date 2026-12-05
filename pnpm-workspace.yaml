@@ -21,8 +21,10 @@ overrides:
   # GHSA-w73w-hhm4-q25p: node-forge <=1.4.3. Stay on 1.4.x.
   node-forge: ^1.4.4
   jsondiffpatch: ^0.7.6
-  # GHSA-qxr8-q827-836c: glob <=14.0.5. Stay on 14.x (15 is a new major).
+  # GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g: glob <=14.0.5. Stay on 14.x (15 is a new major).
+  # The second range covers the glob 7.x line (test-exclude 6 / babel-jest, dev only), which has no patched 7.x release.
   'glob@>=9.0.0 <=14.0.5': ^14.0.7
+  'glob@^7.0.0': ^14.0.7
   # GHSA-ghv9-86vm-4v8m: cross-spawn >=7 <7.1.0. Stay on 7.x (8 is a new major).
   'cross-spawn@>=7.0.0 <7.1.0': ^7.1.2
   # GHSA-cf2h-pxjq-68xw, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75: minimatch 11.0.0-11.0.7 (patched in 11.0.8). Stay on 11.x (3.x is outside these ranges).
@@ -41,6 +43,7 @@ allowBuilds:
   unrs-resolver: true
 
 auditConfig:
-  # GHSA-gcqx-w48m-w2h4: deepmerge <=4.3.1 (low, dev/test-only via jest-config): no patched version published upstream
+  # GHSA-gcqx-w48m-w2h4: deepmerge <=4.3.1 (low, dev/test-only via jest-config): no patched version published upstream.
+  # GitHub withdrew this advisory on 2026-11-16 and pnpm audit no longer reports it; the entry is kept until deepmerge is updated.
   ignoreGhsas:
     - GHSA-gcqx-w48m-w2h4

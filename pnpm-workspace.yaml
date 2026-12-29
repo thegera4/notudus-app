@@ -18,8 +18,8 @@ overrides:
   brace-expansion@^1.0.0: ^1.1.21
   brace-expansion@^2.0.0: ^2.1.7
   brace-expansion@^5.0.0: ^5.0.12
-  # GHSA-w73w-hhm4-q25p: node-forge <=1.4.3. Stay on 1.4.x.
-  node-forge: ^1.4.4
+  # GHSA-w73w-hhm4-q25p: node-forge <=1.4.3; 2026-12-28 advisories patched in 1.5.0. Stay on 1.x (1.6.0 awaits the release-age gate).
+  node-forge: ^1.5.0
   jsondiffpatch: ^0.7.6
   # GHSA-qxr8-q827-836c, GHSA-c6wh-w8c3-cv3g: glob <=14.0.5. Stay on 14.x (15 is a new major).
   # The second range covers the glob 7.x line (test-exclude 6 / babel-jest, dev only), which has no patched 7.x release.
